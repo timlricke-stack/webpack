@@ -30502,9 +30502,9 @@ type OutputNormalizedWithDefaults = OutputNormalized & {
  */
 declare interface PackedScopeLog {
 	/**
-	 * 32-bit integers: the event, scope and shorthand counts, each event's info, start and end, each scope's kind, block start, from, to, flags and parameter boundary, then each shorthand's start
+	 * one byte per character: zigzag integers in 7-bit groups: the event, scope and shorthand counts, each event's info, start and end, each scope's kind, block start, from, to, flags and parameter boundary, then each shorthand's start, positions as deltas
 	 */
-	data: Buffer;
+	data: string;
 
 	/**
 	 * each scope kind: its type and the type of the node opening it, joined by a space
