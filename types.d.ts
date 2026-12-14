@@ -21297,6 +21297,15 @@ declare interface KeptTree {
 	 */
 	release: () => void;
 }
+
+/**
+ * What a property, a method and a field share: the key `parsePropertyName`
+ * reads into them, and whether it was computed.
+ */
+declare abstract class KeyedLocNode extends LazyLocNode {
+	computed: boolean;
+	key: null | number | any;
+}
 declare interface KnownContext {
 	/**
 	 * environments
@@ -23471,6 +23480,24 @@ type MergedDefinitionNode =
 	  >[]
 	| Map<string, MergedDefinitionNode>;
 type Meta = exports.KnownMeta & Record<symbol, string[]> & Record<string, any>;
+
+/**
+ * Pre-shaped `MethodDefinition`, filled in acorn's write order (`static`,
+ * `computed`, `key`, `kind`, `value`) and finished via `finishNode`. Also the
+ * scratch an ambiguous class element parses its name into before the
+ * method/field split (see `parseClassElement`) - it carries the superset of
+ * both shapes' fields, so no write transitions it.
+ */
+declare abstract class MethodDefinitionNode extends KeyedLocNode {
+	static: boolean;
+	kind: string;
+	value: null | number | any;
+
+	/**
+	 * Clears the record for the next class element read at its depth.
+	 */
+	reset(start: number): void;
+}
 declare class MinChunkSizePlugin {
 	/**
 	 * Creates an instance of MinChunkSizePlugin.
@@ -30702,6 +30729,21 @@ declare interface ProgressPluginOptionsProgressBarBranch3Object {
 	 * Width of the progress bar in characters. Default: 25.
 	 */
 	width?: number;
+}
+
+/**
+ * Pre-shaped `PropertyDefinition` - `kind`-less, matching acorn's key set, so
+ * it cannot share `MethodDefinitionNode`'s shape: `value` lands in
+ * `parseClassField`, `finishNode` sets `type` and `end`.
+ */
+declare abstract class PropertyDefinitionNode extends KeyedLocNode {
+	static: boolean;
+	value: any;
+
+	/**
+	 * Clears the record for the next field read at its depth.
+	 */
+	reset(start: number): void;
 }
 
 /**
@@ -39635,12 +39677,12 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	parseClassElement(constructorAllowsSuper: boolean): any;
 	parseClassElementName(element?: any): void;
 	parseClassMethod(
-		method: any,
+		method: MethodDefinitionNode,
 		isGenerator: boolean,
 		isAsync: boolean,
 		allowsDirectSuper: boolean
-	): any;
-	parseClassField(field?: any): any;
+	): void;
+	parseClassField(field: PropertyDefinitionNode): void;
 	parseClassStaticBlock(start: number): any;
 	parseClassId(node?: any, isStatement?: string | boolean): void;
 	parseClassSuper(node?: any): void;
