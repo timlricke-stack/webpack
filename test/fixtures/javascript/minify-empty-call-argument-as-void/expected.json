@@ -17,7 +17,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(){`${e}`}(),(e?(/x/.test(\"x\"),void 0):1),void 0);",
+		"contains": "()=>{})(`${e}`),(e?(/x/.test(\"x\"),void 0):1),void 0);",
 		"presets": [
 			"default"
 		],
