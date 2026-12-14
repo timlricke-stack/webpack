@@ -240,7 +240,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/next/33265/static/chunks/d6e1aeb5-38a8d7ae57119c23/input.js",
 			"swc minifier: fixture/next/46887-2/input.js",
 			"swc minifier: fixture/next/54192/1/input.js",
-			"swc minifier: fixture/next/66378/input.js",
 			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
 			"swc minifier: fixture/next/octokit/static/chunks/357-72bd409f1472b1b8/input.js"
 		]
@@ -518,10 +517,6 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"swc's output is wrong: it keeps only `getObject()` of `#value in getObject()`, losing the TypeError a non-object throws",
 		["swc minifier: fixture/pr/11814/class_effect_guards/input.js"]
-	],
-	[
-		"swc drops `1 instanceof 1`, which throws; only the `1 in 1` before it, throwing first, hides that",
-		["terser compress: comparing/dont_change_in_or_instanceof_expressions"]
 	],
 	[
 		"swc's output is wrong: it drops the second `console.log`, printing one line where the input prints two",

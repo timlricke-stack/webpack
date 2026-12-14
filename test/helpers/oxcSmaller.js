@@ -472,8 +472,15 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc removes unused functions containing direct `eval` before shortening and renaming their enclosing scopes; webpack keeps those functions and scopes pinned",
 		[
 			"oxc minifier: peephole/minimize_statements.rs:test_inline_single_use_function_declaration:f1f8cb9d",
-			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_import_specifiers:8fcb166c",
+			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_function_declaration:80f10dce",
+			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_function_declaration:6addc731",
 			"swc minifier: fixture/next/43052/input.js"
+		]
+	],
+	[
+		"oxc folds a parameter's assignment into the following `for…in` right side; webpack keeps the assignment as a separate statement",
+		[
+			"oxc minifier: peephole/statement_fusion.rs:collapse_assignment_into_following_read:629d1700"
 		]
 	],
 	[
