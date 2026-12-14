@@ -185,7 +185,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/wmr/archive-1/chunks/prerender.93c6f601/input.js",
 			"swc minifier: full/vercel/ms/1/input.js",
 			"swc minifier: fixture/issues/7568/1/input.js",
-			"swc minifier: fixture/issues/12694/loop-head-let/input.js",
 			"swc minifier: fixture/issues/12694/nested-destructuring/input.js",
 			"swc minifier: fixture/issues/12694/while-var/input.js",
 			"swc minifier: fixture/issues/nested-iife-return-not-last/block/input.js"

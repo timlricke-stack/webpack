@@ -84,11 +84,8 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/replace_known_methods.rs:string_concat_preserves_coercion_order:0c2bd958",
 			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all_empty_search_utf16:cfb85828",
 			"oxc minifier: peephole/replace_known_methods.rs:string_concat_chains_preserve_call_boundaries:381d0bbf",
-			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:eaad7c34",
-			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:5960c4b4",
 			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:33f2c5d4",
 			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:6b077c8e",
-			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:34d071dd",
 			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:b67e00ab"
 		]
 	],
@@ -178,9 +175,7 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: collapse_vars/issue_2908",
 			"swc minifier: fixture/issues/10473/input.js",
 			"swc minifier: pass-1/4/input.js",
-			"swc minifier: pass-1/5/input.js",
-			"swc minifier: fixture/issues/12694/loop-head-let/input.js",
-			"swc minifier: fixture/issues/12694/while-var/input.js"
+			"swc minifier: pass-1/5/input.js"
 		]
 	],
 	[
@@ -771,10 +766,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/12797/class-expression/input.js",
 			"swc minifier: fixture/issues/12797/class-expression-strict/input.js"
 		]
-	],
-	[
-		"oxc's output is wrong: it drops the `(0, …)` keeping a function or class from taking the binding's name, where the case keeps names",
-		["swc minifier: fixture/issues/seq-keep-names/input.js"]
 	]
 ];
 
