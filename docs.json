@@ -1,0 +1,28 @@
+{
+  "$schema": "https://context7.com/schema/docs7.json",
+  "name": "Flrig EMCOMM",
+  "description": "An organized station list that tunes your radio through flrig.",
+  "colors": {
+    "primary": "#16A34A"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Guide",
+        "pages": ["index"]
+      }
+    ]
+  },
+  "filterSidebar": true,
+  "agentSetup": [
+    {
+      "title": "Copy prompt",
+      "description": "Paste it into Claude Code, Cursor or any agent.",
+      "copy": "Help me set up Flrig EMCOMM with flrig. Read https://flrig.ab0h.com/llms.txt first."
+    },
+    {
+      "title": "Source code on GitHub",
+      "href": "https://github.com/HamRadioMadeSimple/Flrig-EMCOMM"
+    }
+  ]
+}
