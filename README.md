@@ -87,6 +87,23 @@ or packaging just about any resource or asset.
 
 Check out webpack's quick [**Get Started**](https://webpack.js.org/guides/getting-started) guide and the [other guides](https://webpack.js.org/guides/).
 
+The shortest path: point webpack at an entry file, and it follows that file's imports to build a bundle. A `webpack.config.js` says where the build starts and where its output goes.
+
+```js
+// webpack.config.js
+const path = require("path");
+
+module.exports = {
+	entry: "./src/index.js",
+	output: {
+		path: path.resolve(__dirname, "dist"),
+		filename: "main.js"
+	}
+};
+```
+
+Run `webpack` and it reads that config, bundles the entry and everything it imports, and writes `main.js` to `dist/`. Every other option — loaders, plugins, optimizations — builds on this same entry-to-output flow.
+
 ### Browser Compatibility
 
 Webpack supports all browsers that are [ES5-compliant](https://kangax.github.io/compat-table/es5/) (IE8 and below are not supported).
